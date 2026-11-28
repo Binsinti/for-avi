@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>for you.txt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#e8e1d2; --paper2:#e8e1d2; --ink:#202020; --mute:#707070; --line:#d0d0d0;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:"Jacquard 12",Georgia,serif;font-size:30px;line-height:1.12;letter-spacing:.01em;image-rendering:pixelated}
+.lbl{font-family:"Silkscreen","Courier New",monospace;font-size:13px;letter-spacing:.06em;color:var(--mute)}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+nav{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--paper2);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav .logo{width:44px;display:grid;place-items:center;border-right:1px solid var(--line)}
+nav .logo-mark{width:38px;height:40px;object-fit:contain;image-rendering:pixelated}
+nav button{font:700 14px "Silkscreen","Courier New",monospace;letter-spacing:.06em;color:var(--mute);background:none;border:0;border-right:1px solid var(--line);padding:14px 22px;cursor:pointer}
+nav button[hidden]{display:none}
+nav button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+nav button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+nav .sp{flex:1}
+nav .who{align-self:center;padding:0 18px}
+main{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:calc(100vh - 50px)}
+.col{border-right:1px solid var(--line);min-width:0}
+.col:last-child{border-right:0}
+.hd{padding:14px 20px;border-bottom:1px solid var(--line)}
+.body{padding:26px 40px 32px}
+.body p{margin:0 0 22px}
+.body p::first-letter{margin-left:-.5em}
+.body p:before{content:"*"}
+.center-art-link{display:block;color:inherit;text-decoration:none}
+.canvaswrap{position:relative;height:100%;min-height:520px;background:var(--paper)}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+canvas.art-canvas{object-fit:cover;object-position:center;image-rendering:pixelated}
+.answer-art{width:100%;height:280px;margin:12px auto 16px;background:var(--ink);-webkit-mask:url("/answer-mask.png") center / contain no-repeat;mask:url("/answer-mask.png") center / contain no-repeat}
+.proj{padding:20px 40px;border-bottom:1px solid var(--line)}
+.proj h3{margin:0 0 4px;font-weight:400;font-size:40px}
+.proj h3.answer-heading{display:flex;flex-direction:column;gap:4px}
+.answer-heading .question-intro{font-size:15px;color:var(--mute);line-height:1.2}
+.answer-heading .question-main{font-size:40px}
+.proj .lbl{display:block;margin-bottom:8px}
+.proj p{margin:0;font-size:26px}
+.glyphs{display:grid;grid-template-columns:repeat(10,1fr);gap:0;margin:8px 40px 28px;border:1px solid var(--line);font-size:26px;text-align:center}
+.glyphs span{border:1px solid var(--line);margin:-1px 0 0 -1px;padding:4px 0}
+.panel[hidden]{display:none}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans button{font:700 15px "Silkscreen","Courier New",monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:12px 18px;cursor:pointer}
+.ans button:hover,.ans button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.ans button:disabled{opacity:.55;cursor:not-allowed}
+.answer-followup[hidden]{display:none}
+.answer-followup{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.answer-followup h4{margin:0 0 8px;font-size:28px;font-weight:400}
+.answer-followup .email-notice{font-size:18px}
+.answer-followup label{display:block;margin:18px 0 6px;font:12px "Silkscreen","Courier New",monospace;line-height:1.6}
+.answer-followup textarea{display:block;width:100%;min-height:90px;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:20px "Jacquard 12",Georgia,serif;resize:vertical}
+.answer-followup textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.email-status{min-height:1.3em;margin-top:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px}
+.gallery figure{margin:0;min-width:0}
+.gallery img{display:block;width:100%;height:auto;border:1px solid var(--line);image-rendering:auto}
+.specimen-row{display:grid;width:430px;max-width:100%;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;padding:12px}
+.mini-calendar{width:100%;margin:0;padding:6px;border:1px solid var(--line)}
+.mini-calendar .lbl{margin-bottom:4px;text-align:center;font-size:14px}
+.mini-calendar table{width:100%;border-collapse:collapse;table-layout:fixed;font:11px "Silkscreen","Courier New",monospace}
+.mini-calendar th,.mini-calendar td{height:28px;padding:0;text-align:center;border:1px solid var(--line)}
+.mini-calendar th{font-weight:400;color:var(--mute)}
+.mini-calendar td.highlight{background:var(--ink);color:var(--paper);font-weight:700}
+.specimen-row .glyphs{margin:0;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:28px;font-family:"Silkscreen","Courier New",monospace;font-size:15px}
+.specimen-row .glyphs span{display:grid;place-items:center;min-width:0;margin:0;padding:0;line-height:1}
+body{background-image:linear-gradient(45deg,rgba(32,32,32,.04) 25%,transparent 25%,transparent 75%,rgba(32,32,32,.04) 75%),linear-gradient(45deg,rgba(32,32,32,.04) 25%,transparent 25%,transparent 75%,rgba(32,32,32,.04) 75%);background-size:4px 4px;background-position:0 0,2px 2px}
+.ans button{box-shadow:4px 4px 0 var(--ink);transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.ans button:hover:not(:disabled),.ans button:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.ans button:active:not(:disabled){transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.ans button:disabled{box-shadow:none;transform:translate(4px,4px)}
+.proj{position:relative;transition:background .15s steps(3)}
+.proj:hover{background:rgba(32,32,32,.05)}
+.proj .lbl::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--ink);vertical-align:1px}
+.proj:hover .lbl::before{animation:blink 1s steps(1) infinite}
+.panel:not([hidden]){animation:rise .35s steps(6)}
+.col:first-child>.hd:first-child::after{content:"\2588";margin-left:6px;animation:blink 1s steps(1) infinite}
+.question-main::after{content:"";display:inline-block;width:3px;height:3px;margin-left:16px;background:var(--ink);box-shadow:3px 0px 0 var(--ink),6px 0px 0 var(--ink),12px 0px 0 var(--ink),15px 0px 0 var(--ink),0px 3px 0 var(--ink),3px 3px 0 var(--ink),6px 3px 0 var(--ink),9px 3px 0 var(--ink),12px 3px 0 var(--ink),15px 3px 0 var(--ink),18px 3px 0 var(--ink),0px 6px 0 var(--ink),3px 6px 0 var(--ink),6px 6px 0 var(--ink),9px 6px 0 var(--ink),12px 6px 0 var(--ink),15px 6px 0 var(--ink),18px 6px 0 var(--ink),3px 9px 0 var(--ink),6px 9px 0 var(--ink),9px 9px 0 var(--ink),12px 9px 0 var(--ink),15px 9px 0 var(--ink),6px 12px 0 var(--ink),9px 12px 0 var(--ink),12px 12px 0 var(--ink),9px 15px 0 var(--ink);transform:translateY(-8px);animation:beat 1.4s steps(1) infinite}
+.links .row a{padding:0 2px;transition:background .1s steps(2),color .1s steps(2)}
+.links .row a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+nav button{transition:background .1s steps(2),color .1s steps(2)}
+nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color:var(--ink)}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes beat{50%{transform:translateY(-8px) scale(1.25)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+  body{font-size:26px}
+  main{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--line)}
+  .canvaswrap{min-height:360px}
+  .body,.proj{padding-left:22px;padding-right:22px}
+  .glyphs{margin-left:22px;margin-right:22px}
+  nav button{padding:14px 12px}
+  nav .who{display:none}
+}
+</style>
+</head>
+<body>
+<nav role="tablist" aria-label="Sections">
+  <div class="logo" aria-hidden="true"><img class="logo-mark" src="/logo.png" alt=""></div>
+  <button role="tab" aria-selected="true" data-t="about">HELLO</button>
+  <button role="tab" aria-selected="false" data-t="work">WHY</button>
+  <button role="tab" aria-selected="false" data-t="build">ANSWER</button>
+  <button role="tab" aria-selected="false" data-t="memories" id="memories-tab" hidden>MEMORIES</button>
+  <div class="sp"></div>
+  <span class="lbl who">FROM BINS</span>
+</nav>
+
+<main>
+  <section class="col">
+    <div class="hd lbl">A NOTE FOR YOU:</div>
+    <div class="panel" id="p-about">
+      <div class="body">
+        <p>Hi, it's Bins. I made this page because I wanted to say this properly instead of fumbling it in person.</p>
+        <p>We already know we like each other. I just don't want to guess what that means for you.</p>
+        <p>You make ordinary days better. I catch myself waiting for your messages, and I want to know you more, not just the easy parts.</p>
+        <p>I'm not here to rush anything. I'd rather ask than assume.</p>
+        <p>So I put together a few questions. Answer honestly, there are no wrong answers. I'll answer them too.</p>
+      </div>
+    </div>
+    <div class="panel" id="p-work" hidden>
+      <div class="proj"><h3>Talking to you</h3><span class="lbl">REASON ONE</span><p>It’s easy, and I look forward to it. Even a short message from you makes my day better.</p></div>
+      <div class="proj"><h3>Wanting to know more</h3><span class="lbl">REASON TWO</span><p>I keep wondering what you’re like on the days I don’t see you, and what’s on your mind when it gets quiet.</p></div>
+      <div class="proj"><h3>You make ordinary days better</h3><span class="lbl">REASON THREE</span><p>Nothing special has to happen. Having you around is enough to change how a day feels.</p></div>
+      <div class="proj"><h3>Being myself around you</h3><span class="lbl">REASON FOUR</span><p>I don’t feel like I have to perform. I can be a little nerdy and a little awkward, and it feels okay.</p></div>
+      <div class="proj"><h3>Doing things with you</h3><span class="lbl">REASON FIVE</span><p>I’d like to take you out on actual dates, not just gala. Food, walks, whatever you’d enjoy, and I want to learn what that is.</p></div>
+      <div class="proj"><h3>Doing this properly</h3><span class="lbl">THE POINT</span><p>I’d rather ask than assume. That’s why I made this page: I want to know what you want this to be.</p></div>
+    </div>
+    <div class="panel" id="p-build" hidden>
+      <div class="proj"><h3 class="answer-heading"><span class="question-intro">I really like you, and I've been meaning to ask you this one question.</span><span class="question-main">Will you be my mockingjay?</span></h3><span class="lbl">PICK ONE</span>
+        <div class="answer-art" role="img" aria-label="Skull artwork"></div>
+        <div class="ans" id="answer-choices"><button type="button" data-choice="yes">Yes</button><button type="button" data-choice="maybe">Maybe</button><button type="button" data-choice="not_now">Not now</button></div>
+        <p id="reply" aria-live="polite" style="margin-top:16px"></p>
+        <section class="answer-followup" id="answer-followup" hidden aria-labelledby="followup-heading">
+          <h4 id="followup-heading">A few questions</h4>
+          <p class="email-notice">Your choice and any answers you provide will be emailed to Bins. Skip anything you don't want to share.</p>
+          <form id="followup-form">
+            <label for="love-languages">What are some of your love languages?</label>
+            <textarea id="love-languages" name="love_languages" maxlength="2000"></textarea>
+            <label for="comfort">Is there anything that would make you uncomfortable that I should know?</label>
+            <textarea id="comfort" name="comfort" maxlength="2000"></textarea>
+            <label for="together">What's one thing you want to make sure we do together?</label>
+            <textarea id="together" name="together" maxlength="2000"></textarea>
+            <label for="meaning">What does "liking each other" mean to you?</label>
+            <textarea id="meaning" name="meaning" maxlength="2000"></textarea>
+            <div class="ans"><button type="submit" id="send-answers">Send my answers</button></div>
+          </form>
+        </section>
+        <div class="ans"><button type="button" id="retry-email" hidden>Try sending again</button></div>
+        <p class="email-status" id="email-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="panel" id="p-memories" hidden>
+      <div class="proj"><h3>Memories</h3><span class="lbl">A LITTLE GALLERY</span></div>
+      <div class="gallery" aria-label="Memories photo gallery">
+        <figure><a href="https://youtu.be/73otILMGkPY" target="_blank" rel="noopener noreferrer" aria-label="Open the cat video on YouTube"><img src="/memories/cat.png" alt="Grayscale portrait of a cat"></a></figure>
+        <figure><img src="/memories/portrait.png" alt="Grayscale portrait wearing a face covering"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="col">
+    <a class="center-art-link" href="https://youtu.be/73otILMGkPY" target="_blank" rel="noopener noreferrer" aria-label="Open the central cat artwork's YouTube video">
+      <div class="canvaswrap"><canvas id="art" class="art-canvas" width="160" height="240"></canvas></div>
+    </a>
+  </section>
+
+  <section class="col">
+    <div class="hd lbl">BINS.TXT ON HOW THIS STARTED:</div>
+    <div class="body">
+      <p>Bins is a student who loves building things. Circuits, apps, models.</p>
+      <p>This is the first thing he built for one person.</p>
+    </div>
+    <div class="hd lbl" style="border-top:1px solid var(--line)">BINS.TXT ON WHY A WEBSITE:</div>
+    <div class="body">
+      <p>Because it’s the most honest thing he knows how to make. Every pixel here is on purpose.</p>
+    </div>
+    <div class="specimen-row">
+      <div class="mini-calendar">
+        <div class="lbl">NOVEMBER 2026</div>
+        <table aria-label="November 2026 calendar">
+          <thead><tr><th scope="col">SU</th><th scope="col">MO</th><th scope="col">TU</th><th scope="col">WE</th><th scope="col">TH</th><th scope="col">FR</th><th scope="col">SA</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+            <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+            <tr><td class="highlight" aria-label="November 15, 2026">15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+            <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+            <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen-block">
+        <div class="glyphs" id="glyphs" aria-label="Type specimen"></div>
+      </div>
+    </div>
+    <div class="body" style="padding-top:0"><p style="font-size:26px">i really like you.</p></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+  function ink(){return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#2b2a27'}
+  function paper(){return getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#ece6da'}
+  function draw(cv,fn){
+    var c=cv.getContext('2d'),w=cv.width,h=cv.height,I=ink(),P=paper();
+    c.fillStyle=P;c.fillRect(0,0,w,h);c.fillStyle=I;
+    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+      var v=fn(x/w,y/h);
+      if(v*16>B[y&3][x&3]+0.5)c.fillRect(x,y,1,1);
+    }
+  }
+  function bird(u,v){
+    var px=Math.floor(u*160),py=Math.floor(v*240),dx=px-80,dy=py-104,r=Math.hypot(dx,dy);
+    var ra=Math.atan2(-dy,dx)*180/Math.PI;
+    if(r<64&&r>57&&!(ra<-20&&ra>-70))return 1;
+    var chk=((px+py)&1)?1:0;
+    var wx=px-72,wy=py-102,wd=Math.hypot(wx,wy),wa=Math.atan2(-wy,wx)*180/Math.PI;
+    if(wa>35&&wa<115){var k=(wa-35)%10,L=54-0.3*Math.abs(wa-75)-4*k/10;
+      if(wd<L){if(wd>16&&k<1.3)return 0;if(wd<22||wd>L-3)return 1;return chk}}
+    if(wa>=115&&wa<150&&wd<36&&wd>8){if((wa-115)%9<1.2)return 0;return chk}
+    var bx=(px-80)/22,by=(py-109+(px-80)*0.12)/11;
+    if(bx*bx+by*by<1)return 1;
+    if(Math.hypot(px-56,py-100)<8){if(px===54&&py===98)return 0;return 1}
+    if(px>=40&&px<=48&&Math.abs(py-101)<=(px-40)*0.5+0.5)return 1;
+    var tx=px-98,ty=py-110,td=Math.hypot(tx,ty),ta=Math.atan2(-ty,tx)*180/Math.PI;
+    if(ta<-12&&ta>-48&&td<36){if((ta+48)%12<1.4&&td>10)return 0;return(td>10&&td<30)?chk:1}
+    if(r<57)return .14;
+    return v>.82?.3+(v-.82)*2:0;
+  }
+  var A=document.getElementById('art');
+  var pinImage=new Image(),hasPin=false;
+  function drawPin(img){
+    var source=document.createElement('canvas');
+    source.width=Math.max(1,Math.round(img.naturalWidth*0.5));
+    source.height=Math.max(1,Math.round(img.naturalHeight*0.5));
+    var sourceContext=source.getContext('2d',{willReadFrequently:true});
+    sourceContext.imageSmoothingEnabled=true;
+    sourceContext.drawImage(img,0,0,source.width,source.height);
+    var pixels=sourceContext.getImageData(0,0,source.width,source.height);
+    var dark=ink().match(/^#([0-9a-f]{6})$/i),light=paper().match(/^#([0-9a-f]{6})$/i);
+    if(!dark||!light)throw new Error('Unsupported page color');
+    var darkColor=[parseInt(dark[1].slice(0,2),16),parseInt(dark[1].slice(2,4),16),parseInt(dark[1].slice(4,6),16)];
+    var lightColor=[parseInt(light[1].slice(0,2),16),parseInt(light[1].slice(2,4),16),parseInt(light[1].slice(4,6),16)];
+    var D=[[0,2],[3,1]],grayLevels=8,grayStep=255/(grayLevels-1);
+    for(var y=0;y<source.height;y++)for(var x=0;x<source.width;x++){
+      var i=(y*source.width+x)*4;
+      var tone=Math.max(0,Math.min(255,(pixels.data[i]+pixels.data[i+1]+pixels.data[i+2])/3))/grayStep;
+      var shade=Math.min(grayLevels-1,Math.floor(tone));
+      var threshold=(D[y&1][x&1]+0.5)/4;
+      threshold=0.5+(threshold-0.5)*1.15;
+      if(tone-shade>threshold&&shade<grayLevels-1)shade++;
+      var amount=shade/(grayLevels-1);
+      pixels.data[i]=Math.round(darkColor[0]+(lightColor[0]-darkColor[0])*amount);
+      pixels.data[i+1]=Math.round(darkColor[1]+(lightColor[1]-darkColor[1])*amount);
+      pixels.data[i+2]=Math.round(darkColor[2]+(lightColor[2]-darkColor[2])*amount);
+    }
+    sourceContext.putImageData(pixels,0,0);
+    A.width=source.width;A.height=source.height;
+    var c=A.getContext('2d');
+    c.fillStyle=paper();c.fillRect(0,0,A.width,A.height);
+    c.imageSmoothingEnabled=false;
+    c.drawImage(source,0,0);
+  }
+  function all(){if(hasPin)drawPin(pinImage);else draw(A,bird)}
+  pinImage.onload=function(){hasPin=true;all()};
+  pinImage.onerror=function(){hasPin=false;all()};
+  all();
+  pinImage.src="/pin.png";
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all)}catch(e){}
+
+  var g=document.getElementById('glyphs'),chars='abcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+-=/?:;.,()[]{}<>',signature='BINSXAVI',s=chars+signature;
+  for(var i=0;i<s.length;i++){var sp=document.createElement('span');sp.textContent=s[i];g.appendChild(sp)}
+
+  var choiceButtons=document.querySelectorAll('#answer-choices button');
+  var followup=document.getElementById('answer-followup');
+  var followupForm=document.getElementById('followup-form');
+  var emailStatus=document.getElementById('email-status');
+  var retryEmail=document.getElementById('retry-email');
+  var sendAnswers=document.getElementById('send-answers');
+  var selectedChoice=null,sending=false;
+  var replies={yes:'Okayy you made my day, but then again you always do',maybe:'That’s fair. I’ll happily take a maybe.',not_now:'Thanks for being honest. We’re still good.'};
+  function getAnswers(){
+    return {
+      love_languages:followupForm.elements.love_languages.value,
+      comfort:followupForm.elements.comfort.value,
+      together:followupForm.elements.together.value,
+      meaning:followupForm.elements.meaning.value
+    };
+  }
+  function sendResponse(answers){
+    if(!selectedChoice||sending)return;
+    sending=true;
+    retryEmail.hidden=true;
+    emailStatus.textContent='Sending your response…';
+    if(sendAnswers)sendAnswers.disabled=true;
+    if(selectedChoice==='yes'&&sendAnswers)sendAnswers.textContent='Sending…';
+    fetch('/responses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:selectedChoice,answers:answers})})
+      .then(function(response){return response.json().then(function(data){if(!response.ok){var error=new Error(data.error||'Email delivery failed.');error.status=response.status;throw error}return data})})
+      .then(function(){
+        emailStatus.textContent='Your response was emailed. Thank you.';
+        followupForm.querySelectorAll('textarea').forEach(function(field){field.disabled=true});
+        if(sendAnswers){sendAnswers.disabled=true;sendAnswers.textContent='Answers sent'}
+      })
+      .catch(function(error){
+        emailStatus.textContent=error.status===503?'Email is not configured yet. Bins needs to finish the SMTP setup.':'Your response could not be emailed right now.';
+        if(selectedChoice==='yes'&&sendAnswers){
+          sendAnswers.textContent='Try sending again';
+          sendAnswers.disabled=false;
+        }else{
+          retryEmail.hidden=false;
+        }
+      })
+      .finally(function(){sending=false});
+  }
+  choiceButtons.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(selectedChoice)return;
+      selectedChoice=b.dataset.choice;
+      choiceButtons.forEach(function(button){button.disabled=true});
+      document.getElementById('reply').textContent=replies[selectedChoice];
+      if(selectedChoice==='yes'){
+        followup.hidden=false;
+        document.getElementById('memories-tab').hidden=false;
+        followup.querySelector('textarea').focus();
+      }else{
+        sendResponse({});
+      }
+    });
+  });
+  followupForm.addEventListener('submit',function(event){
+    event.preventDefault();
+    sendResponse(getAnswers());
+  });
+  retryEmail.addEventListener('click',function(){sendResponse(selectedChoice==='yes'?getAnswers():{})});
+  var tabs=document.querySelectorAll('nav button');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+      ['about','work','build','memories'].forEach(function(n){document.getElementById('p-'+n).hidden=(n!==b.dataset.t)});
+    });
+  });
+})();
+</script>
+</body>
+</html>
