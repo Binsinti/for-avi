@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+.env
+*.pycgit push -u origin main
