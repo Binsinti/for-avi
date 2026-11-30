@@ -25,28 +25,43 @@ class EmailSubmissionTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         send_email.assert_called_once_with("Yes", answers)
 
-    def test_not_now_sends_choice_without_text_answers(self):
+    def test_not_now_sends_choice_with_question_answers(self):
+        answers = {"meaning": "Taking time to see where this goes"}
         with patch("app.send_response_email") as send_email:
             response = self.client.post(
                 "/responses",
-                json={"choice": "not_now", "answers": {}},
+                json={"choice": "not_now", "answers": answers},
             )
 
         self.assertEqual(response.status_code, 200)
         send_email.assert_called_once_with(
             "Not now",
-            {"love_languages": "", "comfort": "", "together": "", "meaning": ""},
+            {
+                "love_languages": "",
+                "comfort": "",
+                "together": "",
+                "meaning": "Taking time to see where this goes",
+            },
         )
 
-    def test_rejects_text_answers_for_non_yes_choice(self):
+    def test_maybe_sends_question_answers(self):
+        answers = {"comfort": "Ask before making big plans"}
         with patch("app.send_response_email") as send_email:
             response = self.client.post(
                 "/responses",
-                json={"choice": "maybe", "answers": {"comfort": "A boundary"}},
+                json={"choice": "maybe", "answers": answers},
             )
 
-        self.assertEqual(response.status_code, 400)
-        send_email.assert_not_called()
+        self.assertEqual(response.status_code, 200)
+        send_email.assert_called_once_with(
+            "Maybe",
+            {
+                "love_languages": "",
+                "comfort": "Ask before making big plans",
+                "together": "",
+                "meaning": "",
+            },
+        )
 
     def test_rejects_oversized_answer(self):
         with patch("app.send_response_email") as send_email:

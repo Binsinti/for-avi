@@ -13,6 +13,7 @@ ANSWER_FIELDS = {
     "love_languages": "What are some of your love languages?",
     "comfort": "Is there anything that would make you uncomfortable that I should know?",
     "together": "What's one thing you want to make sure we do together?",
+    "meaning": "What does \"liking each other\" mean to you?",
 }
 CHOICES = {"yes": "Yes", "maybe": "Maybe", "not_now": "Not now"}
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -99,9 +100,6 @@ def submit_response():
         if not isinstance(value, str) or len(value) > 2000:
             return jsonify(error="Invalid response."), 400
         answers[key] = value.strip()
-    if choice != "yes" and any(answers.values()):
-        return jsonify(error="Invalid response."), 400
-
     try:
         send_response_email(CHOICES[choice], answers)
     except EmailConfigurationError:

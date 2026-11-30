@@ -100,9 +100,6 @@ def submit_response():
         if not isinstance(value, str) or len(value) > 2000:
             return jsonify(error="Invalid response."), 400
         answers[key] = value.strip()
-    if choice != "yes" and any(answers.values()):
-        return jsonify(error="Invalid response."), 400
-
     try:
         send_response_email(CHOICES[choice], answers)
     except EmailConfigurationError:

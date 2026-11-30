@@ -4,12 +4,12 @@ A Flask website with a follow-up question form and email notifications.
 
 ## What happens when she answers
 
-1. The ANSWER tab shows the introductory line and the Mockingjay question.
-2. **Yes** unlocks three optional text questions. Their answers and the Yes
-   choice are emailed after she submits the form.
-3. **Maybe** and **Not now** email only that choice immediately.
-4. The three choice buttons lock after a choice and become available again
-   after a page refresh.
+1. The ANSWER tab shows four optional text questions first.
+2. After continuing, the final prompt asks, “Will you be my mockingjay?”
+3. Choosing **Yes**, **Maybe**, or **Not now** emails that choice together
+   with any answers provided.
+4. The choice buttons lock after a choice and become available again after a
+   page refresh.
 
 The page explains that responses will be emailed. The app does not save
 responses in a database or log their contents. Email delivery is not active
@@ -94,12 +94,13 @@ the Python source, or a committed file.
 ### 3. Test the flow
 
 1. Open the local site and choose the ANSWER tab.
-2. Select **Yes**, fill in any answers (they are optional), and choose **Send
-   my answers**.
-3. The page should confirm the email was sent. Check the recipient inbox,
+2. Fill in any of the four questions (they are optional), then choose
+   **Continue to the last question**.
+3. Choose **Yes**, **Maybe**, or **Not now** to email your choice and any
+   answers you provided.
+4. The page should confirm the email was sent. Check the recipient inbox,
    including Spam, for a message from the configured sender.
-4. Refresh the page to try again. **Maybe** and **Not now** send only the
-   choice.
+5. Refresh the page to try again.
 
 The automated tests use a mocked SMTP server and do not send real email. Run
 them with:

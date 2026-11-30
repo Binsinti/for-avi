@@ -52,13 +52,12 @@ canvas.art-canvas{object-fit:cover;object-position:center;image-rendering:pixela
 .ans button{font:700 15px "Silkscreen","Courier New",monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:12px 18px;cursor:pointer}
 .ans button:hover,.ans button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
 .ans button:disabled{opacity:.55;cursor:not-allowed}
-.answer-followup[hidden]{display:none}
-.answer-followup{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.answer-followup h4{margin:0 0 8px;font-size:28px;font-weight:400}
-.answer-followup .email-notice{font-size:18px}
-.answer-followup label{display:block;margin:18px 0 6px;font:12px "Silkscreen","Courier New",monospace;line-height:1.6}
-.answer-followup textarea{display:block;width:100%;min-height:90px;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:20px "Jacquard 12",Georgia,serif;resize:vertical}
-.answer-followup textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.answer-step[hidden]{display:none}
+.answer-step h4{margin:0 0 8px;font-size:28px;font-weight:400}
+.answer-step .email-notice{font-size:18px}
+.answer-step label:not(.lbl){display:block;margin:18px 0 6px;font:12px "Silkscreen","Courier New",monospace;line-height:1.6}
+.answer-step textarea{display:block;width:100%;min-height:90px;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:20px "Jacquard 12",Georgia,serif;resize:vertical}
+.answer-step textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .email-status{min-height:1.3em;margin-top:12px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px}
@@ -152,13 +151,10 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
       <div class="proj"><h3>Doing this properly</h3><span class="lbl">THE POINT</span><p>I’d rather ask than assume. That’s why I made this page: I want to know what you want this to be.</p></div>
     </div>
     <div class="panel" id="p-build" hidden>
-      <div class="proj"><h3 class="answer-heading"><span class="question-intro">I really like you, and I've been meaning to ask you this one question.</span><span class="question-main">Will you be my mockingjay?</span></h3><span class="lbl">PICK ONE</span>
-        <div class="answer-art" role="img" aria-label="Skull artwork"></div>
-        <div class="ans" id="answer-choices"><button type="button" data-choice="yes">Yes</button><button type="button" data-choice="maybe">Maybe</button><button type="button" data-choice="not_now">Not now</button></div>
-        <p id="reply" aria-live="polite" style="margin-top:16px"></p>
-        <section class="answer-followup" id="answer-followup" hidden aria-labelledby="followup-heading">
-          <h4 id="followup-heading">A few questions</h4>
-          <p class="email-notice">Your choice and any answers you provide will be emailed to Bins. Skip anything you don't want to share.</p>
+      <div class="proj">
+        <section class="answer-step" id="answer-questions" aria-labelledby="questions-heading">
+          <h4 id="questions-heading">A few questions first</h4>
+          <p class="email-notice">These are optional. Your answers and your choice for the final question will be emailed to Bins.</p>
           <form id="followup-form">
             <label for="love-languages">What are some of your love languages?</label>
             <textarea id="love-languages" name="love_languages" maxlength="2000"></textarea>
@@ -168,8 +164,16 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
             <textarea id="together" name="together" maxlength="2000"></textarea>
             <label for="meaning">What does "liking each other" mean to you?</label>
             <textarea id="meaning" name="meaning" maxlength="2000"></textarea>
-            <div class="ans"><button type="submit" id="send-answers">Send my answers</button></div>
+            <div class="ans"><button type="submit">Continue to the last question</button></div>
           </form>
+        </section>
+        <section class="answer-step" id="final-question" hidden aria-labelledby="final-question-heading">
+          <h3 class="answer-heading" id="final-question-heading"><span class="question-intro">I really like you, and I've been meaning to ask you this one question.</span><span class="question-main">Will you be my mockingjay?</span></h3>
+          <span class="lbl">PICK ONE</span>
+          <div class="answer-art" role="img" aria-label="Skull artwork"></div>
+          <div class="ans" id="answer-choices"><button type="button" data-choice="yes">Yes</button><button type="button" data-choice="maybe">Maybe</button><button type="button" data-choice="not_now">Not now</button></div>
+          <div class="ans"><button type="button" id="back-to-questions">Back to questions</button></div>
+          <p id="reply" aria-live="polite" style="margin-top:16px"></p>
         </section>
         <div class="ans"><button type="button" id="retry-email" hidden>Try sending again</button></div>
         <p class="email-status" id="email-status" role="status" aria-live="polite"></p>
@@ -298,11 +302,12 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
   for(var i=0;i<s.length;i++){var sp=document.createElement('span');sp.textContent=s[i];g.appendChild(sp)}
 
   var choiceButtons=document.querySelectorAll('#answer-choices button');
-  var followup=document.getElementById('answer-followup');
+  var answerQuestions=document.getElementById('answer-questions');
+  var finalQuestion=document.getElementById('final-question');
   var followupForm=document.getElementById('followup-form');
   var emailStatus=document.getElementById('email-status');
   var retryEmail=document.getElementById('retry-email');
-  var sendAnswers=document.getElementById('send-answers');
+  var backToQuestions=document.getElementById('back-to-questions');
   var selectedChoice=null,sending=false;
   var replies={yes:'Okayy you made my day, but then again you always do',maybe:'That’s fair. I’ll happily take a maybe.',not_now:'Thanks for being honest. We’re still good.'};
   function getAnswers(){
@@ -313,51 +318,51 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
       meaning:followupForm.elements.meaning.value
     };
   }
-  function sendResponse(answers){
+  function sendResponse(){
     if(!selectedChoice||sending)return;
     sending=true;
     retryEmail.hidden=true;
     emailStatus.textContent='Sending your response…';
-    if(sendAnswers)sendAnswers.disabled=true;
-    if(selectedChoice==='yes'&&sendAnswers)sendAnswers.textContent='Sending…';
-    fetch('/responses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:selectedChoice,answers:answers})})
+    choiceButtons.forEach(function(button){button.disabled=true});
+    backToQuestions.disabled=true;
+    fetch('/responses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:selectedChoice,answers:getAnswers()})})
       .then(function(response){return response.json().then(function(data){if(!response.ok){var error=new Error(data.error||'Email delivery failed.');error.status=response.status;throw error}return data})})
       .then(function(){
         emailStatus.textContent='Your response was emailed. Thank you.';
         followupForm.querySelectorAll('textarea').forEach(function(field){field.disabled=true});
-        if(sendAnswers){sendAnswers.disabled=true;sendAnswers.textContent='Answers sent'}
       })
       .catch(function(error){
         emailStatus.textContent=error.status===503?'Email is not configured yet. Bins needs to finish the SMTP setup.':'Your response could not be emailed right now.';
-        if(selectedChoice==='yes'&&sendAnswers){
-          sendAnswers.textContent='Try sending again';
-          sendAnswers.disabled=false;
-        }else{
-          retryEmail.hidden=false;
-        }
+        retryEmail.hidden=false;
       })
       .finally(function(){sending=false});
   }
+  followupForm.addEventListener('submit',function(event){
+    event.preventDefault();
+    answerQuestions.hidden=true;
+    finalQuestion.hidden=false;
+    choiceButtons[0].focus();
+  });
+  backToQuestions.addEventListener('click',function(){
+    if(selectedChoice)return;
+    finalQuestion.hidden=true;
+    answerQuestions.hidden=false;
+    followupForm.querySelector('textarea').focus();
+  });
   choiceButtons.forEach(function(b){
     b.addEventListener('click',function(){
       if(selectedChoice)return;
       selectedChoice=b.dataset.choice;
       choiceButtons.forEach(function(button){button.disabled=true});
+      backToQuestions.hidden=true;
       document.getElementById('reply').textContent=replies[selectedChoice];
       if(selectedChoice==='yes'){
-        followup.hidden=false;
         document.getElementById('memories-tab').hidden=false;
-        followup.querySelector('textarea').focus();
-      }else{
-        sendResponse({});
       }
+      sendResponse();
     });
   });
-  followupForm.addEventListener('submit',function(event){
-    event.preventDefault();
-    sendResponse(getAnswers());
-  });
-  retryEmail.addEventListener('click',function(){sendResponse(selectedChoice==='yes'?getAnswers():{})});
+  retryEmail.addEventListener('click',sendResponse);
   var tabs=document.querySelectorAll('nav button');
   tabs.forEach(function(b){
     b.addEventListener('click',function(){
