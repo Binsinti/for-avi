@@ -17,9 +17,12 @@ The page explains that responses will be emailed. The app does not save
 responses in a database or log their contents. Email delivery is not active
 until valid SMTP settings are configured.
 
-The gift page expects optional photos at `public/photos/1.jpg` through
-`public/photos/8.jpg`; missing photos show placeholders. Its song entries are
-sample entries ready to edit in `templates/gift.html`. Preview it before
+The gift page plays one YouTube video: set `youtubeUrl` in the `CONFIG` object
+in `templates/gift.html` (empty shows a placeholder; the video must be Public or
+Unlisted with embedding allowed). Its last page is a present that opens to
+reveal `presentText`. Its songs are in the
+`songs` array at the top of `CONFIG`; each has a Spotify song link and opens
+Spotify's own player when tapped. Preview it before
 Christmas at `/gift?preview=1&skip=1`. The gift passcode is checked in browser
 JavaScript, so it is not secure access control and can be found by someone
 inspecting the page source.
