@@ -59,6 +59,10 @@ canvas.art-canvas{object-fit:cover;object-position:center;image-rendering:pixela
 .answer-step textarea{display:block;width:100%;min-height:90px;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:20px "Jacquard 12",Georgia,serif;resize:vertical}
 .answer-step textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .email-status{min-height:1.3em;margin-top:12px}
+.xmas-tree{position:static;display:block;width:100%;max-width:320px;height:auto;margin:16px auto;image-rendering:pixelated}
+.gifts{justify-content:center}
+.gifts button{flex:1 1 40%}
+#gift-note{margin-top:16px;min-height:2.4em}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px}
 .gallery figure{margin:0;min-width:0}
@@ -116,6 +120,8 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
   .glyphs{margin-left:22px;margin-right:22px}
   nav button{padding:14px 12px}
   nav .who{display:none}
+  nav{overflow-x:auto}
+  nav button{padding:14px 9px;font-size:12px}
 }
 </style>
 </head>
@@ -126,6 +132,7 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
   <button role="tab" aria-selected="false" data-t="work">WHY</button>
   <button role="tab" aria-selected="false" data-t="build">ANSWER</button>
   <button role="tab" aria-selected="false" data-t="memories" id="memories-tab" hidden>MEMORIES</button>
+  <button role="tab" aria-selected="false" data-t="xmas">XMAS</button>
   <div class="sp"></div>
   <span class="lbl who">FROM BINS</span>
 </nav>
@@ -184,6 +191,21 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
       <div class="gallery" aria-label="Memories photo gallery">
         <figure><a href="https://youtu.be/73otILMGkPY" target="_blank" rel="noopener noreferrer" aria-label="Open the cat video on YouTube"><img src="/memories/cat.png" alt="Grayscale portrait of a cat"></a></figure>
         <figure><img src="/memories/portrait.png" alt="Grayscale portrait wearing a face covering"></figure>
+      </div>
+    </div>
+    <div class="panel" id="p-xmas" hidden>
+      <div class="proj"><h3>Merry Christmas</h3><span class="lbl" id="countdown"></span>
+        <canvas id="tree" class="xmas-tree" width="64" height="80" role="img" aria-label="Pixel Christmas tree with falling snow"></canvas>
+        <div class="ans"><button type="button" id="lights" aria-pressed="false">Turn on the lights</button></div>
+      </div>
+      <div class="proj"><h3>A present</h3><span class="lbl">OPENS ON CHRISTMAS DAY</span>
+        <div class="ans gifts" id="gifts"></div>
+        <p id="gift-note" aria-live="polite"></p>
+      </div>
+      <div class="body">
+        <p>I wanted you to have a little Christmas here too.</p>
+        <p>I hope you get good food, real rest, and at least one thing that makes you smile.</p>
+        <p>No questions on this page. I'm just glad I know you.</p>
       </div>
     </div>
   </section>
@@ -301,6 +323,74 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
   var g=document.getElementById('glyphs'),chars='abcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+-=/?:;.,()[]{}<>',signature='BINSXAVI',s=chars+signature;
   for(var i=0;i<s.length;i++){var sp=document.createElement('span');sp.textContent=s[i];g.appendChild(sp)}
 
+  var tree=document.getElementById('tree'),treeContext=tree.getContext('2d'),lightsOn=false,tick=0;
+  var reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches,flakes=[];
+  for(var f=0;f<34;f++)flakes.push([(f*29)%64,(f*47)%80]);
+  function treeBox(x,y,w,h){treeContext.fillRect(x,y,w,h)}
+  function drawTree(){
+    var I=ink(),P=paper();
+    treeContext.fillStyle=P;treeBox(0,0,64,80);
+    treeContext.fillStyle=I;
+    flakes.forEach(function(q){treeBox(q[0],q[1],1,1)});
+    var greens=['#2e7d32','#388e3c','#43a047'];
+    [[14,14],[26,19],[40,24]].forEach(function(t,k){
+      for(var row=0;row<t[1];row++){
+        var half=Math.floor(row*(t[1]+4)/t[1])+1;
+        treeContext.fillStyle=row===t[1]-1?'#1b5e20':greens[k];
+        treeBox(32-half,t[0]+row,half*2,1);
+      }
+    });
+    treeContext.fillStyle='#6d4c2f';treeBox(29,64,6,8);
+    treeContext.fillStyle=I;treeBox(8,72,48,1);
+    treeContext.fillStyle='#fbc02d';treeBox(31,7,2,9);treeBox(28,10,8,2);treeBox(29,8,6,6);
+    var colors=['#e53935','#fbc02d','#1e88e5','#fb8c00','#ec407a'];
+    [[30,22],[35,28],[26,34],[38,39],[30,43],[22,49],[42,52],[33,55],[18,60],[46,61],[28,60]].forEach(function(point,index){
+      var on=!lightsOn||(index+tick)%3!==0;
+      treeContext.fillStyle=on?colors[index%colors.length]:'#8a8a8a';
+      treeBox(point[0],point[1],3,3);
+      if(lightsOn&&on){treeContext.fillStyle='#fff9c4';treeBox(point[0]+1,point[1]+1,1,1)}
+    });
+  }
+  setInterval(function(){
+    if(reducedMotion||document.getElementById('p-xmas').hidden)return;
+    tick++;
+    flakes.forEach(function(point){point[1]=(point[1]+1)%80});
+    drawTree();
+  },250);
+  document.getElementById('lights').addEventListener('click',function(){
+    lightsOn=!lightsOn;
+    this.setAttribute('aria-pressed',lightsOn);
+    this.textContent=lightsOn?'Turn off the lights':'Turn on the lights';
+    drawTree();
+  });
+  function updateCountdown(){
+    var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var days=Math.round((new Date(now.getFullYear(),11,25)-today)/864e5);
+    document.getElementById('countdown').textContent=days>1?days+' DAYS TO CHRISTMAS':days===1?'CHRISTMAS IS TOMORROW':days===0?'IT IS CHRISTMAS DAY':'HAPPY HOLIDAYS';
+  }
+  updateCountdown();drawTree();
+  var presents=[{day:25,text:'Merry Christmas. I really like you.'}];
+  var opened=[];
+  try{opened=JSON.parse(localStorage.getItem('gifts'))||[]}catch(error){opened=[]}
+  var giftBox=document.getElementById('gifts'),giftNote=document.getElementById('gift-note');
+  function giftUnlocked(day){return new Date()>=new Date(2026,11,day)}
+  function giftLabel(gift){return opened.indexOf(gift.day)>-1?'Opened, Dec '+gift.day:giftUnlocked(gift.day)?'Open me':'Locked until Dec '+gift.day}
+  presents.forEach(function(gift){
+    var button=document.createElement('button');button.type='button';
+    function updateLabel(){button.textContent=giftLabel(gift)}
+    button.addEventListener('click',function(){
+      if(!giftUnlocked(gift.day)){giftNote.textContent='Not yet. Come back on December '+gift.day+'.';return}
+      if(opened.indexOf(gift.day)<0){
+        opened.push(gift.day);
+        try{localStorage.setItem('gifts',JSON.stringify(opened))}catch(error){}
+      }
+      updateLabel();
+      window.location.href='/gift';
+    });
+    updateLabel();giftBox.appendChild(button);
+    setInterval(updateLabel,60000);
+  });
+
   var choiceButtons=document.querySelectorAll('#answer-choices button');
   var answerQuestions=document.getElementById('answer-questions');
   var finalQuestion=document.getElementById('final-question');
@@ -367,7 +457,7 @@ nav button:hover:not([aria-selected="true"]){background:rgba(32,32,32,.06);color
   tabs.forEach(function(b){
     b.addEventListener('click',function(){
       tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
-      ['about','work','build','memories'].forEach(function(n){document.getElementById('p-'+n).hidden=(n!==b.dataset.t)});
+      ['about','work','build','memories','xmas'].forEach(function(n){document.getElementById('p-'+n).hidden=(n!==b.dataset.t)});
     });
   });
 })();

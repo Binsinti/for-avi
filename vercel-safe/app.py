@@ -80,6 +80,11 @@ def home():
     return render_template("index.html")
 
 
+@app.get("/gift")
+def gift():
+    return render_template("gift.html")
+
+
 @app.post("/responses")
 def submit_response():
     payload = request.get_json(silent=True)

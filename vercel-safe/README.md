@@ -4,6 +4,12 @@ This copy removes the personal contact links from the full local website. It
 retains the page text and photos. Review the content before deploying; the
 deployment may be publicly accessible.
 
+The XMAS section and its separate passcode-gated gift page are included.
+Optional gift photos can be added as `public/photos/1.jpg` through
+`public/photos/8.jpg`; otherwise the gift page shows placeholders. The
+page can be previewed at `/gift?preview=1&skip=1`. The passcode check runs in
+browser JavaScript and is not secure access control.
+
 For detailed Gmail App Password setup, local testing, Vercel environment
 variables, deployment, and troubleshooting, see the [project README](../README.md).
 

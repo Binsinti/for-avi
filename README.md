@@ -10,10 +10,19 @@ A Flask website with a follow-up question form and email notifications.
    with any answers provided.
 4. The choice buttons lock after a choice and become available again after a
    page refresh.
+5. The **XMAS** tab has a countdown, a lit pixel tree, and a gift that opens
+   the separate, passcode-gated gift page on December 25.
 
 The page explains that responses will be emailed. The app does not save
 responses in a database or log their contents. Email delivery is not active
 until valid SMTP settings are configured.
+
+The gift page expects optional photos at `public/photos/1.jpg` through
+`public/photos/8.jpg`; missing photos show placeholders. Its song entries are
+sample entries ready to edit in `templates/gift.html`. Preview it before
+Christmas at `/gift?preview=1&skip=1`. The gift passcode is checked in browser
+JavaScript, so it is not secure access control and can be found by someone
+inspecting the page source.
 
 ## Run the full local site on Windows
 

@@ -9,6 +9,20 @@ class EmailSubmissionTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_home_includes_christmas_tab_and_gift_section(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'data-t="xmas"', response.data)
+        self.assertIn(b'id="p-xmas"', response.data)
+
+    def test_gift_page_is_served(self):
+        response = self.client.get("/gift")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"A little something for you", response.data)
+        self.assertIn(b'id="s-flowers"', response.data)
+
     def test_yes_sends_all_text_answers(self):
         answers = {
             "love_languages": "Words of affirmation",
