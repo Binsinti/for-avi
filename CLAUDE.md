@@ -33,7 +33,7 @@ Sections, in order:
 2. `#s-flowers`: canvas flowers that bloom from the center until they cover the whole screen, with the "for avi" caption on top.
 3. `#s-photos`: "My favorite moments", one large YouTube embed set by `CONFIG.youtubeUrl`. Empty shows "Video coming soon". Pauses when scrolled away.
 4. `#s-letter`: letter. The heading (Homemade Apple font) writes itself in, then the lines fade in one by one.
-5. `#s-songs`: six song cards from `CONFIG.songs` (title, artist, spotify link, cover URL). The play button opens a plain Spotify embed iframe under the card; only one is open at a time and closing it stops the music. No API key or script. A missing cover shows the music note tile.
+5. `#s-songs`: six song cards from `CONFIG.songs` (title, artist, spotify link, cover URL). The play button opens a plain Spotify embed iframe under the card and starts it by sending Spotify's `play` message; the song marked `playFirst` opens by itself when the section is reached; only one is open at a time and closing it stops the music. No API key or script. A missing cover shows the music note tile.
 6. `#s-present`: "Gifts" heading at the top and a present that opens to reveal `CONFIG.presentText` ("you'll learn on the 27th"), plus the "Back to the site" link.
 
 Editable text, paths and the passcode live in the `CONFIG` object at the top of the script.

@@ -52,6 +52,7 @@ html,body{height:100%;background:var(--navy1);font-family:var(--sans);color:#fff
 .glass p.show{opacity:1;transform:none}
 .title{font-family:var(--script);font-size:clamp(44px,13vw,64px);text-align:center;line-height:1}
 .sub{font-size:11px;letter-spacing:.4em;text-align:center;margin:10px 0 30px;opacity:.85}
+#s-songs .title{font-size:clamp(34px,9.4vw,54px);line-height:1.1}
 #s-letter,#s-songs{padding-bottom:84px}
 .songs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:440px}
 .song{display:flex;align-items:center;gap:14px;background:#0d1333;border-radius:16px;padding:12px;outline:3px solid rgba(185,165,236,.4);opacity:0;transform:translateX(-24px);transition:opacity .7s,transform .7s,outline-color .3s;text-decoration:none;color:#fff}
@@ -112,7 +113,7 @@ a.back:hover{opacity:1}
     <div class="hint">SCROLL</div>
   </section>
   <section class="screen navy" id="s-songs">
-    <div class="title">Our Top Songs</div>
+    <div class="title">Songs I listen to when I think of you</div>
     <div class="sub">THE SOUNDTRACK OF US</div>
     <div class="songs" id="songs"></div>
     <div class="hint">SCROLL</div>
@@ -126,12 +127,12 @@ a.back:hover{opacity:1}
 </div>
 <script>
 var CONFIG={
-  // Our Top Songs. spotify: the song's Share > Copy Song Link.
+  // spotify: the song's Share > Copy Song Link. playFirst: starts by itself when she reaches the songs.
   songs:[
     {title:'Great Expectation',artist:'SIENNA SPIRO',spotify:'https://open.spotify.com/track/7ujApz6iFP3PmKIDGcaGbe',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b09eea420767969b6729962b'},
     {title:'La La Lost You (Acoustic Version)',artist:'NIKI, 88rising',spotify:'https://open.spotify.com/track/0e2wfbDK7ppotqyUWD7qs8',cover:'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028b0e2044b4b20f24908f7122'},
-    {title:'The Most Beautiful Thing',artist:'Bruno Major',spotify:'https://open.spotify.com/track/07koEqsKHZTlGVMC9eoEjO',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e321a69d7454d9365c667187'},
-    {title:'cross the line',artist:'pryme!',spotify:'https://open.spotify.com/track/5BjPaiRJOWWufKhN7ByOjg',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026e2702f6237061965bb9e9fb'},
+    {title:'The Most Beautiful Thing',artist:'Bruno Major',spotify:'https://open.spotify.com/track/07koEqsKHZTlGVMC9eoEjO',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e321a69d7454d9365c667187',playFirst:true},
+    {title:'Nothing / Sad N Stuff',artist:'Lizzy McAlpine',spotify:'https://open.spotify.com/track/4VpSEwNbwZp2MldPAzrsad',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028af832bde0628f09e05b2412'},
     {title:'big feelings',artist:'Ariana Grande',spotify:'https://open.spotify.com/track/4ZsclWOmHZDaya8YP4gmaG',cover:'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0222f0df4c56abce4f20200cb9'},
     {title:'petal (angry live version)',artist:'Ariana Grande',spotify:'https://open.spotify.com/track/2u9Fh3hOKD4JPWyb8JvHeM',cover:'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0276d471f97bfca9e9c44edcb6'}
   ],
@@ -144,9 +145,9 @@ var CONFIG={
   presentText:"you'll learn on the 27th",
   letterTitle:'Merry Christmas Bubba,',
   letter:[
-    "The past hollidays might mot have been so kind on you and maybe the world hasnt been so kind on you this year. But I just wanted to say as a reminder that there’s always time create new memories for certain events and I hope one day we can make our proper christmas celebration.",
-    "I guess I just kinda made this as a reminder na even if we may not be together physically these hollidays we should still try to make something out of these hollidays because bubba I’m so thankful to meet you, even with the little time we’ve spent I can’t imagine the next christmas us not being together.",
-    "You’re the reason I smile everyday when there is no reason to. You make everyday with you feels so special, I’ve never met a person so special like you bubba, you deserve the world and I want to explore it with you side by side.",
+    "The past holidays might not have been so kind on you and maybe the world hasn’t been so kind on you this year. But I just wanted to say as a reminder that there’s always time to create new memories for certain events and I hope one day we can make our proper Christmas celebration.",
+    "I guess I just kinda made this as a reminder na even if we may not be together physically these holidays we should still try to make something out of these holidays because bubba I’m so thankful to meet you, even with the little time we’ve spent I can’t imagine the next Christmas us not being together.",
+    "You’re the reason I smile every day when there is no reason to. You make every day with you feel so special, I’ve never met a person so special like you bubba, you deserve the world and I want to explore it with you side by side.",
     "You are the person I want to tell everything to, even the boring stuff because even those things you can somehow make them feel special. I just feel so blessed meeting someone like you, because loving you feels like the easiest thing I’ve ever done. It’s almost as if it’s something I was always meant to do.",
     "You’re the person I wanna hold at the end of the world bubba."
   ]
@@ -221,7 +222,7 @@ var CONFIG={
   });
   var letter=$('letter'),heading=document.createElement('h2');heading.textContent=CONFIG.letterTitle;letter.appendChild(heading);
   CONFIG.letter.forEach(function(text){var paragraph=document.createElement('p');paragraph.textContent=text;letter.appendChild(paragraph)});
-  var songs=$('songs'),openSong=null;
+  var songs=$('songs'),openSong=null,openFirstSong=null;
   var playIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
   var closeIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   // Only one Spotify player exists at a time; removing it stops its music.
@@ -242,19 +243,35 @@ var CONFIG={
     card.querySelector('.cover').appendChild(cover);cover.src=song.cover;
     var button=card.querySelector('.play'),track=(song.spotify.match(/track[\/:](\w{22})/)||[])[1];
     setSongButton(button,song,false);
-    button.addEventListener('click',function(){
-      var wasOpen=openSong&&openSong.card===card;
+    function open(){
       closeSong();
-      if(wasOpen||!track)return;
+      if(!track)return;
       var player=document.createElement('iframe');player.className='player';player.title=song.title+' on Spotify';
       player.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
       player.src='https://open.spotify.com/embed/track/'+track+'?theme=0';
       card.after(player);card.classList.add('playing');setSongButton(button,song,true);
       openSong={card:card,button:button,song:song,player:player};
-      player.scrollIntoView({block:'nearest'});
+    }
+    button.addEventListener('click',function(){
+      if(openSong&&openSong.card===card){closeSong();return}
+      open();
+      if(openSong)openSong.player.scrollIntoView({block:'nearest'});
     });
+    if(song.playFirst)openFirstSong=open;
     songs.appendChild(card);
   });
+  // Same messages as Spotify's iFrame API: start the song as soon as its player is ready.
+  addEventListener('message',function(event){
+    if(!openSong||event.source!==openSong.player.contentWindow||!event.data||event.data.type!=='ready'||openSong.started)return;
+    openSong.started=true;
+    ['load_complete_ack','play'].forEach(function(command){event.source.postMessage({command:command},'https://open.spotify.com')});
+  });
+  var firstSongObserver=new IntersectionObserver(function(entries){
+    if(!entries.some(function(entry){return entry.isIntersecting}))return;
+    firstSongObserver.disconnect();
+    if(!openSong&&openFirstSong)openFirstSong();
+  },{root:$('scroller'),threshold:.4});
+  firstSongObserver.observe($('s-songs'));
   function revealLetter(){
     var title=letter.querySelector('h2'),lines=letter.querySelectorAll('p');
     setTimeout(function(){title.classList.add('show')},reduce?0:150);
